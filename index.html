@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagrama de Gantt - Proyecto de investigación</title>
+<style>
+:root{--ink:#282238;--muted:#6d6878;--line:#e5e0eb;--bg:#f7f5fa;--purple:#8064a5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.4}
+.page{max-width:1500px;margin:auto;padding:32px 22px}h1{margin:0;font-size:32px}.sub{color:var(--muted);max-width:900px}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.pill{background:white;border:1px solid var(--line);border-radius:30px;padding:8px 13px;font-size:13px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 8px 25px #3020400c}
+.head{padding:17px 20px;border-bottom:1px solid var(--line);font-weight:bold}.scroll{overflow-x:auto}.gantt{min-width:1200px}
+.months,.weeks,.task{display:grid;grid-template-columns:390px repeat(32,minmax(25px,1fr))}
+.months{grid-template-columns:390px repeat(8,4fr);background:#eee8f5;color:#624783;font-size:12px;font-weight:bold;text-align:center}
+.months div{padding:9px}.months div:first-child{text-align:left;background:#fbfafd;color:#6d6878}
+.weeks{background:#fbfafd;border-bottom:1px solid var(--line)}.weeks div{font-size:11px;text-align:center;padding:10px 0;color:#6d6878;border-right:1px solid #f0edf3}.weeks div:first-child{text-align:left;padding-left:15px;font-weight:bold}
+.group{padding:11px 15px;background:#f5f1f9;color:#624783;font-weight:bold;font-size:12px;border-bottom:1px solid var(--line)}
+.task{min-height:45px;border-bottom:1px solid #f0edf3}.name{padding:9px 13px;font-size:12px;border-right:1px solid var(--line);display:flex;align-items:center}
+.track{grid-column:2/34;display:grid;grid-template-columns:repeat(32,1fr);align-items:center;background-image:repeating-linear-gradient(to right,transparent 0,transparent calc(3.125% - 1px),#f0edf3 calc(3.125% - 1px),#f0edf3 3.125%)}
+.bar{height:17px;border-radius:5px;margin:0 3px;box-shadow:inset 0 -2px #0002}.bar:after{content:attr(data-weeks);font-size:9px;color:white;font-weight:bold;padding-left:7px;line-height:17px;white-space:nowrap}
+.c1{background:#7aa6c8}.c2{background:#79a895}.c3{background:#c6a15b}.c4{background:#c78391}.c5{background:#8064a5}
+.legend{display:flex;gap:17px;flex-wrap:wrap;padding:15px 20px;font-size:12px;color:var(--muted)}.key{display:flex;align-items:center;gap:7px}.swatch{width:11px;height:11px;border-radius:3px}
+.note{font-size:12px;color:var(--muted);margin-top:13px}
+@media print{body{background:white}.page{padding:5px}.panel{box-shadow:none}.scroll{overflow:visible}.gantt{min-width:1200px}}
+</style>
+</head>
+<body>
+<main class="page">
+<div style="color:#624783;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:bold;margin-bottom:8px">Planificación de la investigación</div>
+<h1>Diagrama de Gantt</h1>
+<p class="sub">Detección de comportamientos anómalos en aplicaciones web mediante técnicas de Machine Learning y análisis de registros de actividad.</p>
+<div class="pills"><span class="pill"><b>Duración:</b> 32 semanas</span><span class="pill"><b>Periodo estimado:</b> 8 meses</span><span class="pill"><b>Aplicaciones:</b> cafetería, tienda virtual y sistema académico</span></div>
+<section class="panel">
+<div class="head">Distribución de actividades por semana</div>
+<div class="scroll"><div class="gantt">
+<div class="months"><div>Actividad / periodo</div><div>Mes 1</div><div>Mes 2</div><div>Mes 3</div><div>Mes 4</div><div>Mes 5</div><div>Mes 6</div><div>Mes 7</div><div>Mes 8</div></div>
+<div class="weeks"><div>Actividad</div><script>for(let i=1;i<=32;i++)document.write('<div>'+i+'</div>')</script></div>
+<div id="rows"></div>
+</div></div>
+<div class="legend">
+<span class="key"><i class="swatch c1"></i> Objetivo 1</span><span class="key"><i class="swatch c2"></i> Objetivo 2</span><span class="key"><i class="swatch c3"></i> Objetivo 3</span><span class="key"><i class="swatch c4"></i> Objetivo 4</span><span class="key"><i class="swatch c5"></i> Objetivo 5</span>
+</div></section>
+<p class="note">Nota. Elaboración propia. La planificación corresponde a una estimación de 32 semanas y puede ajustarse de acuerdo con el avance de la investigación.</p>
+</main>
+<script>
+const groups=[
+{title:"OBJETIVO 1 · Identificar las fuentes de datos y los eventos de actividad relevantes",color:"c1",tasks:[
+["Revisión de funcionalidades de las tres aplicaciones",1,2],["Identificación de roles, permisos y rutas sensibles",3,3],["Matriz de escenarios normales y anómalos",4,4],["Configuración de registros de actividad",5,6],["Pruebas controladas y recopilación de registros",7,7]]},
+{title:"OBJETIVO 2 · Determinar características de comportamientos normales y anómalos",color:"c2",tasks:[
+["Revisión de integridad y calidad de los registros",8,8],["Limpieza y tratamiento de datos incompletos",9,9],["Normalización y unificación de registros",10,11],["Ingeniería de características",12,12],["Codificación y división de conjuntos de datos",13,13]]},
+{title:"OBJETIVO 3 · Seleccionar e implementar técnicas de aprendizaje automático",color:"c3",tasks:[
+["Selección del modelo base y algoritmos candidatos",14,14],["Implementación y entrenamiento del modelo base",15,15],["Entrenamiento de Random Forest y SVM",16,17],["Entrenamiento de Isolation Forest",18,18],["Ajuste de hiperparámetros y pruebas",19,19]]},
+{title:"OBJETIVO 4 · Evaluar el desempeño de los modelos implementados",color:"c4",tasks:[
+["Matriz de confusión y cálculo de métricas",20,21],["Análisis de falsas alarmas y anomalías no detectadas",22,22],["Comparación entre las tres aplicaciones",23,23],["Selección del modelo con mejores resultados",24,24]]},
+{title:"OBJETIVO 5 · Integrar el modelo y generar alertas preventivas",color:"c5",tasks:[
+["Integración del modelo en el módulo de análisis",25,26],["Configuración de alertas por nivel de severidad",27,27],["Recomendaciones de revisión para el administrador",28,28],["Pruebas funcionales en las tres aplicaciones",29,29],["Análisis de resultados, conclusiones y recomendaciones",30,32]]}
+];
+const root=document.getElementById("rows");
+groups.forEach(g=>{let h=document.createElement("div");h.className="group";h.textContent=g.title;root.appendChild(h);
+g.tasks.forEach(([label,start,end])=>{let row=document.createElement("div");row.className="task";
+let n=document.createElement("div");n.className="name";n.textContent=label;
+let track=document.createElement("div");track.className="track";
+let bar=document.createElement("div");bar.className="bar "+g.color;bar.style.gridColumn=start+"/"+(end+1);bar.setAttribute("data-weeks",start===end?"S"+start:"S"+start+"–"+end);
+bar.title=label+" (semanas "+start+"-"+end+")";track.appendChild(bar);row.append(n,track);root.appendChild(row);});});
+</script>
+</body></html>
